@@ -12,17 +12,49 @@
         </xpath>
 
         <!-- Add Cajas data in invoice line table - after description column -->
+        <!-- Signo de impresion: -1 en rectificativas, 1 en facturas normales -->
+        <xpath expr="//table[@name='invoice_line_table']" position="before">
+            <t t-set="report_sign" t-value="o._get_report_sign()"/>
+        </xpath>
+
+        <!-- Cajas: se imprime con el signo del documento -->
         <xpath expr="//td[@name='td_quantity']" position="before">
             <td name="td_box_quantity" class="text-end">
-                <span t-field="line.box_quantity"
+                <span t-if="report_sign &lt; 0"
+                      t-out="report_sign * line.box_quantity"
+                      t-options='{"widget": "float", "decimal_precision": "Product Unit of Measure"}'/>
+                <span t-else=""
+                      t-field="line.box_quantity"
                       t-options='{"widget": "float", "decimal_precision": "Product Unit of Measure"}'/>
             </td>
         </xpath>
 
+        <!-- Cantidad: negativa en rectificativas -->
         <xpath expr="//td[@name='td_quantity']" position="replace">
             <td name="td_quantity" class="text-end">
-                <span t-field="line.quantity">3.00</span>
+                <span t-if="report_sign &lt; 0"
+                      t-out="report_sign * line.quantity"
+                      t-options='{"widget": "float", "decimal_precision": "Product Unit of Measure"}'/>
+                <span t-else="" t-field="line.quantity">3.00</span>
             </td>
+        </xpath>
+
+        <!-- Importe de linea: negativo en rectificativas -->
+        <xpath expr="//td[@name='td_subtotal']/span" position="replace">
+            <span t-if="report_sign &lt; 0" class="text-nowrap"
+                  t-out="report_sign * line.price_subtotal"
+                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+            <span t-else="" class="text-nowrap" t-field="line.price_subtotal">27.00</span>
+        </xpath>
+
+        <!-- Subtotal de seccion -->
+        <xpath expr="//tr[hasclass('is-subtotal')]//span[@t-out='current_subtotal']" position="attributes">
+            <attribute name="t-out">report_sign * current_subtotal</attribute>
+        </xpath>
+
+        <!-- Totales (base, impuestos, total) con el signo del documento -->
+        <xpath expr="//t[@t-set='tax_totals']" position="attributes">
+            <attribute name="t-value">o._get_report_tax_totals()</attribute>
         </xpath>
 
         <xpath expr="//th[@name='th_priceunit']" position="replace">
