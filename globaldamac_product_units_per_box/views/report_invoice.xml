@@ -61,5 +61,16 @@
             <th name="th_priceunit" class="text-end">Precio</th>
         </xpath>
     </template>
+
+    <!-- Importe base y Total: que el signo menos no se separe del numero al partir linea.
+         Se usa style y no class: el t-att-class de la plantilla base pisaria la clase. -->
+    <template id="document_tax_totals_nowrap" inherit_id="account.document_tax_totals">
+        <xpath expr="//tr[hasclass('o_subtotal')]/td[2]/span" position="attributes">
+            <attribute name="style">white-space: nowrap;</attribute>
+        </xpath>
+        <xpath expr="//tr[hasclass('o_total')]/td[2]/span" position="attributes">
+            <attribute name="style">white-space: nowrap;</attribute>
+        </xpath>
+    </template>
 </odoo>
 
