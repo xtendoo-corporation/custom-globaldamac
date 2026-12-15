@@ -25,12 +25,6 @@ class ProductPricelistItem(models.Model):
              "0 significa sin límite.",
     )
 
-    @api.model
-    def _get_applicable_rules_domain(self, products, date, **kwargs):
-        """Override to consider box quantities in pricelist rules."""
-        domain = super()._get_applicable_rules_domain(products, date, **kwargs)
-        return domain
-
     def _is_applicable_for_box_product(self, product, box_qty):
         """Check if this pricelist item is applicable based on box quantity."""
         self.ensure_one()

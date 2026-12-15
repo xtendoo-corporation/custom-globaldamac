@@ -39,9 +39,9 @@ class SaleOrderLine(models.Model):
         if self.product_uom_qty and self.units_per_box > 0:
             self.box_quantity = self.product_uom_qty / self.units_per_box
 
-    def _prepare_procurement_values(self, group_id=False):
+    def _prepare_procurement_values(self):
         """Pass box_quantity to stock moves."""
-        values = super()._prepare_procurement_values(group_id=group_id)
+        values = super()._prepare_procurement_values()
         values['box_quantity'] = self.box_quantity
         return values
 
