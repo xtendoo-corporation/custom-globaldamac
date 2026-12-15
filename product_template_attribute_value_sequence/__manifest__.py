@@ -2,7 +2,7 @@
 
 {
     "name": "Product Template Attribute Value Sequence",
-    "version": "18.0.0.1.1",
+    "version": "19.0.0.1.1",
     "category": "Product",
     "license": "AGPL-3",
     "author": "Xtendoo, "

@@ -40,16 +40,22 @@
         </xpath>
 
         <!-- Importe de linea: negativo en rectificativas -->
-        <xpath expr="//td[@name='td_subtotal']/span" position="replace">
-            <span t-if="report_sign &lt; 0" class="text-nowrap"
-                  t-out="report_sign * line.price_subtotal"
-                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
-            <span t-else="" class="text-nowrap" t-field="line.price_subtotal">27.00</span>
+        <xpath expr="//td[@name='td_subtotal']" position="replace">
+            <td name="td_subtotal" class="text-end o_price_total">
+                <t t-if="not hide_prices">
+                    <t t-set="line_amount" t-value="line.price_total if o.company_price_include == 'tax_included' else line.price_subtotal"/>
+                    <span t-if="report_sign &lt; 0" class="text-nowrap"
+                          t-out="report_sign * line_amount"
+                          t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                    <span t-elif="o.company_price_include == 'tax_included'" class="text-nowrap" t-field="line.price_total">31.05</span>
+                    <span t-else="" class="text-nowrap" t-field="line.price_subtotal">27.00</span>
+                </t>
+            </td>
         </xpath>
 
         <!-- Subtotal de seccion -->
-        <xpath expr="//tr[hasclass('is-subtotal')]//span[@t-out='current_subtotal']" position="attributes">
-            <attribute name="t-out">report_sign * current_subtotal</attribute>
+        <xpath expr="//span[@t-out='section_subtotal']" position="attributes">
+            <attribute name="t-out">report_sign * section_subtotal</attribute>
         </xpath>
 
         <!-- Totales (base, impuestos, total) con el signo del documento -->

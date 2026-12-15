@@ -11,11 +11,11 @@
             </th>
         </xpath>
         <!-- Add data for Cajas column -->
-        <xpath expr="//tbody//td[@name='td_quantity']" position="replace">
+        <xpath expr="//tbody//td[@name='td_product_quantity']" position="replace">
             <td name="td_box_quantity" class="text-end">
                 <span t-field="line.box_quantity"/>
             </td>
-            <td name="td_quantity" class="text-end">
+            <td name="td_product_quantity" class="text-end">
                 <span t-field="line.product_uom_qty">3</span>
                 <span t-if="line.product_packaging_id">
                     (
@@ -26,7 +26,7 @@
         </xpath>
         <xpath expr="//th[@name='th_taxes']" position="replace">
         </xpath>
-        <xpath expr="//td[@name='td_taxes']" position="replace">
+        <xpath expr="//td[@name='td_product_taxes']" position="replace">
         </xpath>
         <xpath expr="//th[@name='th_priceunit']" position="replace">
             <th name="th_priceunit" class="text-end">Precio</th>

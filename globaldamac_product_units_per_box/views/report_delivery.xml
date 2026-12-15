@@ -112,10 +112,8 @@
     </template>
 
     <template id="report_picking_globaldamac" inherit_id="stock.report_picking">
-        <xpath expr="//span[@t-field='ml.product_uom_id']" position="replace"/>
-        <span t-field="ml.quantity">3.00</span>
-        <xpath expr="//td[2]" position="attributes">
-            <attribute name="class" add="text-end" separator=" "/>
-        </xpath>
+        <!-- 19.0: ocultar la UdM en cantidades (operaciones y lineas de movimiento) -->
+        <xpath expr="//td[hasclass('o_td_quantity')]/span[@t-field='move.product_uom']" position="replace"/>
+        <xpath expr="//span[@t-field='line.product_uom_id']" position="replace"/>
     </template>
 </odoo>
