@@ -17,11 +17,7 @@
             </td>
             <td name="td_product_quantity" class="text-end">
                 <span t-field="line.product_uom_qty">3</span>
-                <span t-if="line.product_packaging_id">
-                    (
-                    <span t-field="line.product_packaging_qty" t-options='{"widget": "integer"}'/>
-                    <span t-field="line.product_packaging_id"/>)
-                </span>
+                <!-- 19.0: el embalaje es ahora una UdM (packaging_uom); la cantidad ya se muestra en la UdM de la linea -->
             </td>
         </xpath>
         <xpath expr="//th[@name='th_taxes']" position="replace">
