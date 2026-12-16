@@ -60,3 +60,19 @@ class StockMoveLine(models.Model):
                         line.box_quantity = line.quantity / line.units_per_box
         return res
 
+
+    def _get_aggregated_product_quantities(self, **kwargs):
+        """Añade units_per_box y box_quantity a las líneas agregadas del albarán.
+
+        La plantilla stock.stock_report_delivery_aggregated_move_lines las
+        necesita para la columna "Cajas".
+        """
+        aggregated = super()._get_aggregated_product_quantities(**kwargs)
+        for values in aggregated.values():
+            units_per_box = values["product"].units_per_box
+            quantity = values.get("quantity") or 0.0
+            values["units_per_box"] = units_per_box
+            values["box_quantity"] = (
+                quantity / units_per_box if units_per_box > 1.0 and quantity else 0.0
+            )
+        return aggregated
